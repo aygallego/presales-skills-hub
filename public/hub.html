@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presales Skills Hub · Zendesk</title>
+<style>
+  :root {
+    --zd-pine:     #03363D;
+    --zd-meadow:   #78A300;
+    --zd-royal:    #1F73B7;
+    --zd-yellow:   #F3B905;
+    --zd-red:      #CC3340;
+    --zd-fog:      #F8F9F9;
+    --zd-koala:    #D8DCDE;
+    --zd-charcoal: #2F3941;
+    --zd-white:    #FFFFFF;
+    --radius:      12px;
+    --card-shadow: 0 2px 12px rgba(3,54,61,0.10);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--zd-fog); color: var(--zd-charcoal); min-height: 100vh; }
+
+  /* ── HEADER ── */
+  .site-header { background: linear-gradient(135deg, var(--zd-pine) 0%, #05555E 100%); padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 16px rgba(0,0,0,0.2); }
+  .header-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; flex-wrap: wrap; gap: 12px; }
+  .logo-wordmark { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .hub-title    { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.3px; }
+  .hub-subtitle { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 1px; }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .user-badge { font-size: 12px; color: rgba(255,255,255,0.6); padding: 6px 12px; background: rgba(255,255,255,0.08); border-radius: 20px; }
+  .stats-bar { display: flex; border-top: 1px solid rgba(255,255,255,0.1); }
+  .stat-chip { padding: 8px 24px; font-size: 12px; color: rgba(255,255,255,0.7); border-right: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 6px; }
+  .stat-chip strong { color: #fff; font-size: 14px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s ease; text-decoration: none; white-space: nowrap; font-family: inherit; }
+  .btn-primary { background: var(--zd-meadow); color: #fff; }
+  .btn-primary:hover { background: #66880A; transform: translateY(-1px); }
+  .btn-ghost   { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.2); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+
+  /* ── ANALYTICS BANNER (admin) ── */
+  .analytics-bar { background: #fff; border-bottom: 1px solid var(--zd-koala); padding: 12px 32px; display: none; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .analytics-bar.show { display: flex; }
+  .analytics-chip { background: var(--zd-fog); border: 1px solid var(--zd-koala); border-radius: 8px; padding: 8px 14px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .analytics-chip strong { color: var(--zd-pine); }
+  .analytics-chip .bar-wrap { width: 80px; height: 6px; background: #E0E0E0; border-radius: 3px; overflow: hidden; }
+  .analytics-chip .bar-fill { height: 100%; background: var(--zd-meadow); border-radius: 3px; }
+
+  /* ── TOOLBAR ── */
+  .toolbar { padding: 20px 32px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--zd-white); border-bottom: 1px solid var(--zd-koala); }
+  .search-wrap { position: relative; flex: 1; min-width: 220px; }
+  .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #8D9EA7; pointer-events: none; }
+  .search-input { width: 100%; padding: 9px 12px 9px 38px; border: 1px solid var(--zd-koala); border-radius: 8px; font-size: 14px; background: var(--zd-fog); color: var(--zd-charcoal); outline: none; transition: border-color 0.15s; }
+  .search-input:focus { border-color: var(--zd-royal); background: #fff; }
+  .filter-select { padding: 9px 12px; border: 1px solid var(--zd-koala); border-radius: 8px; font-size: 14px; background: var(--zd-fog); color: var(--zd-charcoal); outline: none; cursor: pointer; min-width: 160px; }
+  .view-toggle { display: flex; gap: 2px; background: var(--zd-fog); padding: 3px; border-radius: 8px; border: 1px solid var(--zd-koala); }
+  .view-btn { padding: 6px 10px; border: none; border-radius: 6px; cursor: pointer; background: transparent; color: #8D9EA7; font-size: 14px; transition: all 0.15s; }
+  .view-btn.active { background: #fff; color: var(--zd-charcoal); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+  /* ── MAIN ── */
+  .main { padding: 28px 32px; }
+  .empty-state { text-align: center; padding: 80px 32px; color: #8D9EA7; }
+  .empty-state .icon { font-size: 56px; margin-bottom: 16px; }
+  .empty-state h2 { font-size: 22px; color: var(--zd-charcoal); margin-bottom: 8px; }
+  .empty-state p { font-size: 15px; margin-bottom: 24px; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .cards-grid.list-view { grid-template-columns: 1fr; }
+
+  /* ── CARD ── */
+  .profile-card { background: var(--zd-white); border-radius: var(--radius); box-shadow: var(--card-shadow); overflow: hidden; cursor: pointer; transition: transform 0.18s, box-shadow 0.18s; border: 1px solid var(--zd-koala); animation: cardIn 0.3s ease both; }
+  @keyframes cardIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+  .profile-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(3,54,61,0.15); }
+  .card-accent { height: 5px; }
+  .card-body { padding: 20px; }
+  .card-top { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; flex-shrink: 0; letter-spacing: -1px; overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+  .card-name { font-size: 16px; font-weight: 700; color: var(--zd-charcoal); margin-bottom: 2px; }
+  .card-role { font-size: 12px; color: #68737D; }
+  .card-region { font-size: 11px; color: #8D9EA7; margin-top: 2px; }
+  .superpower-box { border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 8px; border: 1px solid; }
+  .superpower-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; margin-bottom: 2px; }
+  .superpower-text { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .skills-section { margin-bottom: 12px; }
+  .section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #8D9EA7; margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .tag-skill { background: #EBF5FA; color: var(--zd-royal); border: 1px solid #C3DAF0; }
+  .tag-learn { background: #FEF6E0; color: #B35A00; border: 1px solid #FAD87B; }
+  .tag-more  { background: var(--zd-fog); color: #68737D; border: 1px solid var(--zd-koala); }
+  .card-footer { padding: 10px 20px; border-top: 1px solid var(--zd-fog); font-size: 11px; color: #8D9EA7; }
+
+  /* list view */
+  .cards-grid.list-view .profile-card { display: flex; }
+  .cards-grid.list-view .card-accent { width: 5px; height: auto; align-self: stretch; flex-shrink: 0; border-radius: 0; }
+  .cards-grid.list-view .card-body { display: flex; align-items: center; gap: 16px; flex: 1; padding: 14px 16px; flex-wrap: wrap; }
+  .cards-grid.list-view .card-top { margin-bottom: 0; min-width: 220px; }
+  .cards-grid.list-view .superpower-box { margin-bottom: 0; flex: 1; min-width: 200px; }
+  .cards-grid.list-view .skills-section { margin-bottom: 0; flex: 1; min-width: 180px; }
+  .cards-grid.list-view .card-footer { border-top: none; padding: 14px 16px 14px 0; }
+
+  /* ── MODALS ── */
+  .overlay { position: fixed; inset: 0; background: rgba(3,54,61,0.55); backdrop-filter: blur(3px); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.25); transform: translateY(16px) scale(0.98); transition: transform 0.22s ease; }
+  .overlay.open .modal { transform: none; }
+  .modal-footer { padding: 20px 28px; border-top: 1px solid var(--zd-fog); display: flex; gap: 10px; justify-content: flex-end; position: sticky; bottom: 0; background: #fff; border-radius: 0 0 16px 16px; }
+  .btn-cancel { background: transparent; color: var(--zd-charcoal); border: 1px solid var(--zd-koala); }
+  .btn-cancel:hover { background: var(--zd-fog); }
+  .close-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background 0.15s; flex-shrink: 0; }
+  .close-btn:hover { background: rgba(255,255,255,0.3); }
+
+  /* view modal */
+  .view-header { padding: 28px; text-align: center; border-radius: 16px 16px 0 0; position: relative; }
+  .view-avatar { width: 86px; height: 86px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; color: #fff; margin: 0 auto 14px; border: 3px solid rgba(255,255,255,0.35); overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+  .view-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .view-name   { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .view-role   { font-size: 14px; color: rgba(255,255,255,0.75); }
+  .view-region { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 3px; }
+  .view-body   { padding: 24px 28px; }
+  .view-superpower { border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; display: flex; align-items: flex-start; gap: 10px; border: 1px solid; }
+  .view-section { margin-bottom: 20px; }
+  .view-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #8D9EA7; margin-bottom: 10px; }
+  .view-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fun-fact { background: var(--zd-fog); border-radius: 8px; padding: 12px 14px; font-size: 14px; font-style: italic; color: var(--zd-charcoal); border-left: 3px solid var(--zd-yellow); line-height: 1.5; }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--zd-pine); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; box-shadow: 0 4px 16px rgba(0,0,0,0.2); z-index: 999; opacity: 0; transform: translateY(8px); transition: all 0.2s; }
+  .toast.show { opacity: 1; transform: none; }
+
+  /* loading */
+  .loading-screen { text-align: center; padding: 80px 20px; color: #8D9EA7; }
+  .loading-spinner { width: 36px; height: 36px; border: 3px solid var(--zd-koala); border-top-color: var(--zd-pine); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 600px) {
+    .header-top { padding: 14px 16px; }
+    .toolbar, .main { padding: 14px 16px; }
+    .stat-chip { padding: 8px 12px; }
+    .analytics-bar { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div>
+      <div class="logo-wordmark">Zendesk</div>
+      <div class="hub-title">Presales Skills Hub</div>
+      <div class="hub-subtitle">Know your team · Grow together</div>
+    </div>
+    <div class="header-actions">
+      <span class="user-badge" id="userBadge">…</span>
+      <a href="/form" class="btn btn-ghost btn-sm">✏️ My Profile</a>
+      <a id="exportBtn" href="/api/export.csv" class="btn btn-ghost btn-sm" style="display:none">⬇ Export CSV</a>
+      <a href="/api/auth/logout" class="btn btn-ghost btn-sm">Sign out</a>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-chip">👥 <strong id="stat-total">—</strong> team members</div>
+    <div class="stat-chip">🌍 <strong id="stat-regions">—</strong> regions</div>
+    <div class="stat-chip">⚡ <strong id="stat-skills">—</strong> unique skills</div>
+    <div class="stat-chip">🎓 <strong id="stat-learning">—</strong> learning goals</div>
+  </div>
+</header>
+
+<!-- Admin analytics bar -->
+<div class="analytics-bar" id="analyticsBar">
+  <span style="font-size:12px;font-weight:700;color:#68737D;text-transform:uppercase;letter-spacing:1px">Top skills:</span>
+  <div id="topSkillsChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  <span style="font-size:12px;font-weight:700;color:#68737D;text-transform:uppercase;letter-spacing:1px;margin-left:8px">Top learning goals:</span>
+  <div id="topLearnChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</div>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input class="search-input" id="searchInput" placeholder="Search by name, skill, superpower…" oninput="renderCards()">
+  </div>
+  <select class="filter-select" id="skillFilter" onchange="renderCards()"><option value="">All skills</option></select>
+  <select class="filter-select" id="regionFilter" onchange="renderCards()"><option value="">All regions</option></select>
+  <div class="view-toggle">
+    <button class="view-btn active" id="gridBtn" onclick="setView('grid')" title="Grid">⊞</button>
+    <button class="view-btn" id="listBtn" onclick="setView('list')" title="List">☰</button>
+  </div>
+</div>
+
+<main class="main">
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-spinner"></div>
+    <div>Loading team profiles…</div>
+  </div>
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="icon">🦸</div>
+    <h2>No profiles yet — be the first!</h2>
+    <p>Add your profile and invite your team to join.</p>
+    <a href="/form" class="btn btn-primary">✏️ Add My Profile</a>
+  </div>
+  <div class="cards-grid" id="cardsGrid"></div>
+</main>
+
+<!-- VIEW MODAL -->
+<div class="overlay view-modal" id="viewOverlay" onclick="closeOnBackdrop(event,'viewOverlay')">
+  <div class="modal">
+    <div id="viewContent"></div>
+    <div class="modal-footer">
+      <button class="btn btn-cancel" onclick="closeModal('viewOverlay')">Close</button>
+      <button class="btn" style="background:var(--zd-red);color:#fff;display:none" id="deleteBtn" onclick="deleteProfile()">🗑 Remove</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONSTANTS ────────────────────────────────────────────────────────────────
+const SKILLS = [
+  { id:'discovery',    label:'Discovery & Qualification' },
+  { id:'demo',         label:'Demo Delivery' },
+  { id:'storytelling', label:'Storytelling & Presentation' },
+  { id:'technical',    label:'Technical Architecture' },
+  { id:'poc',          label:'POC / Trial Management' },
+  { id:'rfp',          label:'RFP & Proposal Writing' },
+  { id:'commercial',   label:'Commercial Deal Support' },
+  { id:'competitive',  label:'Competitive Intelligence' },
+  { id:'api',          label:'API & Integration Depth' },
+  { id:'ai',           label:'AI / ML Solutions' },
+  { id:'data',         label:'Data & Analytics' },
+  { id:'security',     label:'Security & Compliance' },
+  { id:'cx',           label:'CX Strategy' },
+  { id:'finance',      label:'Financial Services' },
+  { id:'healthcare',   label:'Healthcare / Life Sciences' },
+  { id:'retail',       label:'Retail & E-commerce' },
+  { id:'enterprise',   label:'Enterprise Sales Cycles' },
+  { id:'smb',          label:'SMB & Mid-Market' },
+  { id:'coaching',     label:'Team Coaching & Mentoring' },
+  { id:'enablement',   label:'Sales Enablement' },
+  { id:'forecasting',  label:'Pipeline & Forecasting' },
+  { id:'hiring',       label:'Hiring & Interviews' },
+];
+const SKILL_MAP = Object.fromEntries(SKILLS.map(s => [s.id, s.label]));
+
+const AVATAR_COLORS  = ['#03363D','#1F73B7','#78A300','#8B5CF6','#E85D04','#CC3340','#0D6EFD','#198754'];
+const SP_THEMES = [
+  { bg:'#EAF5D3', border:'#B8E06A', tc:'#3C7200' },
+  { bg:'#EBF5FA', border:'#C3DAF0', tc:'#1F73B7' },
+  { bg:'#FEF6E0', border:'#FAD87B', tc:'#B35A00' },
+  { bg:'#F3EEFF', border:'#C9BCFF', tc:'#4A2FBD' },
+  { bg:'#FDECEA', border:'#F5C2C0', tc:'#9C2020' },
+];
+const DICEBEAR = 'https://api.dicebear.com/9.x/adventurer/svg';
+
+function getColor(idx){ return AVATAR_COLORS[(idx||0) % AVATAR_COLORS.length]; }
+function getTheme(idx){ return SP_THEMES[(idx||0) % SP_THEMES.length]; }
+function initials(n){ return (n||'').trim().split(/\s+/).map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?'; }
+function esc(s){ const d=document.createElement('div'); d.textContent=String(s||''); return d.innerHTML; }
+function avatarURL(seed,bg){ return `${DICEBEAR}?seed=${encodeURIComponent(seed)}&backgroundColor=${bg||'03363d'}&backgroundType=solid&radius=50`; }
+
+function avatarEl(p, size) {
+  const color = getColor(p._idx);
+  const fs = size <= 44 ? 14 : size <= 60 ? 18 : 26;
+  const fallback = `<span style="font-size:${fs}px">${initials(p.name)}</span>`;
+  if (p.avatarSeed) {
+    return `<div class="avatar" style="background:${color};width:${size}px;height:${size}px">
+      <img src="${avatarURL(p.avatarSeed, p.avatarBg)}" alt="${esc(p.name)}"
+        style="width:100%;height:100%;object-fit:cover;border-radius:50%"
+        onerror="this.outerHTML='${fallback}'">
+    </div>`;
+  }
+  return `<div class="avatar" style="background:${color};width:${size}px;height:${size}px;font-size:${fs}px">${initials(p.name)}</div>`;
+}
+
+// ── STATE ────────────────────────────────────────────────────────────────────
+let profiles = [];
+let currentView = 'grid';
+let _viewingId  = null;
+let _isAdmin    = false;
+let _myEmail    = '';
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+async function init() {
+  // Auth check
+  const me = await fetch('/api/auth/me').then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!me) { window.location = '/'; return; }
+
+  _isAdmin = me.isAdmin;
+  _myEmail = me.email;
+  document.getElementById('userBadge').textContent = me.email;
+
+  if (me.isAdmin) {
+    document.getElementById('exportBtn').style.display = 'flex';
+    document.getElementById('analyticsBar').classList.add('show');
+    document.getElementById('deleteBtn').style.display = 'inline-flex';
+    loadStats();
+  }
+
+  await loadProfiles();
+}
+
+async function loadProfiles() {
+  try {
+    profiles = await fetch('/api/profiles').then(r => r.json());
+    updateStats();
+    renderCards();
+  } catch {
+    showToast('⚠️ Failed to load profiles');
+  } finally {
+    document.getElementById('loadingScreen').style.display = 'none';
+  }
+}
+
+async function loadStats() {
+  try {
+    const stats = await fetch('/api/stats').then(r => r.json());
+    const skillsEl = document.getElementById('topSkillsChips');
+    const learnEl  = document.getElementById('topLearnChips');
+    const maxS = stats.topSkills[0]?.count || 1;
+    const maxL = stats.topLearn[0]?.count  || 1;
+
+    skillsEl.innerHTML = stats.topSkills.slice(0,5).map(s => `
+      <div class="analytics-chip">
+        <span>${SKILL_MAP[s.id]||s.id}</span>
+        <span style="color:#78A300;font-weight:700">${s.count}</span>
+        <div class="bar-wrap"><div class="bar-fill" style="width:${Math.round(s.count/maxS*100)}%"></div></div>
+      </div>`).join('');
+
+    learnEl.innerHTML = stats.topLearn.slice(0,5).map(s => `
+      <div class="analytics-chip">
+        <span>${SKILL_MAP[s.id]||s.id}</span>
+        <span style="color:#B35A00;font-weight:700">${s.count}</span>
+        <div class="bar-wrap"><div class="bar-fill" style="background:#F3B905;width:${Math.round(s.count/maxL*100)}%"></div></div>
+      </div>`).join('');
+  } catch {}
+}
+
+// ── STATS ────────────────────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('stat-total').textContent    = profiles.length;
+  document.getElementById('stat-regions').textContent  = new Set(profiles.map(p=>p.region).filter(Boolean)).size;
+  document.getElementById('stat-skills').textContent   = new Set(profiles.flatMap(p=>p.skills||[])).size;
+  document.getElementById('stat-learning').textContent = new Set(profiles.flatMap(p=>p.learn||[])).size;
+
+  // update filters
+  const skillF  = document.getElementById('skillFilter');
+  const regionF = document.getElementById('regionFilter');
+  const curS = skillF.value, curR = regionF.value;
+
+  const allSkills  = [...new Set(profiles.flatMap(p=>p.skills||[]))];
+  const allRegions = [...new Set(profiles.map(p=>p.region).filter(Boolean))].sort();
+
+  skillF.innerHTML  = '<option value="">All skills</option>'  + allSkills.map(id => `<option value="${id}"${curS===id?' selected':''}>${SKILL_MAP[id]||id}</option>`).join('');
+  regionF.innerHTML = '<option value="">All regions</option>' + allRegions.map(r => `<option value="${r}"${curR===r?' selected':''}>${esc(r)}</option>`).join('');
+}
+
+// ── RENDER ───────────────────────────────────────────────────────────────────
+function setView(v) {
+  currentView = v;
+  document.getElementById('cardsGrid').className = 'cards-grid' + (v==='list' ? ' list-view' : '');
+  document.getElementById('gridBtn').className = 'view-btn' + (v==='grid' ? ' active' : '');
+  document.getElementById('listBtn').className = 'view-btn' + (v==='list' ? ' active' : '');
+}
+
+function renderCards() {
+  const q       = document.getElementById('searchInput').value.toLowerCase();
+  const skillF  = document.getElementById('skillFilter').value;
+  const regionF = document.getElementById('regionFilter').value;
+  const grid    = document.getElementById('cardsGrid');
+  const empty   = document.getElementById('emptyState');
+
+  const filtered = profiles.filter(p => {
+    const blob = [p.name, p.role, p.region, p.superpower, ...(p.skills||[]).map(id=>SKILL_MAP[id]||''), ...(p.learn||[])].join(' ').toLowerCase();
+    return (!q || blob.includes(q)) && (!skillF || (p.skills||[]).includes(skillF)) && (!regionF || p.region===regionF);
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '';
+    if (!profiles.length) { empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#8D9EA7;font-size:15px">No profiles match your filters.<br>
+      <button class="btn btn-ghost" style="margin-top:16px;color:var(--zd-charcoal);border-color:var(--zd-koala)" onclick="clearFilters()">Clear filters</button></div>`;
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = filtered.map(p => {
+    const theme = getTheme(p._idx);
+    const color = getColor(p._idx);
+    const skillLabels = (p.skills||[]).map(id=>SKILL_MAP[id]).filter(Boolean);
+    const learnLabels = (p.learn||[]).map(id=>SKILL_MAP[id]).filter(Boolean);
+    const moreSkills  = skillLabels.length - 3;
+    const moreLearn   = learnLabels.length - 2;
+
+    return `
+    <div class="profile-card" onclick="viewProfile('${p.id}')">
+      <div class="card-accent" style="background:${color}"></div>
+      <div class="card-body">
+        <div class="card-top">
+          ${avatarEl(p, 52)}
+          <div>
+            <div class="card-name">${esc(p.name)}</div>
+            <div class="card-role">${esc(p.role||'')}</div>
+            <div class="card-region">📍 ${esc(p.region||'')}</div>
+          </div>
+        </div>
+        ${p.superpower ? `<div class="superpower-box" style="background:${theme.bg};border-color:${theme.border}">
+          <span style="font-size:22px;flex-shrink:0">${esc(p.emoji||'⚡')}</span>
+          <div>
+            <div class="superpower-label" style="color:${theme.tc}">Superpower</div>
+            <div class="superpower-text" style="color:${theme.tc}">${esc(p.superpower)}</div>
+          </div>
+        </div>` : ''}
+        ${skillLabels.length ? `<div class="skills-section">
+          <div class="section-label">⚡ Brings</div>
+          <div class="tags">${skillLabels.slice(0,3).map(s=>`<span class="tag tag-skill">${esc(s)}</span>`).join('')}${moreSkills>0?`<span class="tag tag-more">+${moreSkills}</span>`:''}</div>
+        </div>` : ''}
+        ${learnLabels.length ? `<div class="skills-section">
+          <div class="section-label">🎓 Learning</div>
+          <div class="tags">${learnLabels.slice(0,2).map(s=>`<span class="tag tag-learn">${esc(s)}</span>`).join('')}${moreLearn>0?`<span class="tag tag-more">+${moreLearn}</span>`:''}</div>
+        </div>` : ''}
+      </div>
+      ${p.years ? `<div class="card-footer">${esc(p.years)}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function clearFilters() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('skillFilter').value  = '';
+  document.getElementById('regionFilter').value = '';
+  renderCards();
+}
+
+// ── VIEW PROFILE ─────────────────────────────────────────────────────────────
+function viewProfile(id) {
+  const p = profiles.find(x => x.id === id);
+  if (!p) return;
+  _viewingId = id;
+
+  const theme = getTheme(p._idx);
+  const color = getColor(p._idx);
+  const skillLabels = (p.skills||[]).map(id=>SKILL_MAP[id]).filter(Boolean);
+  const learnLabels = (p.learn||[]).map(id=>SKILL_MAP[id]).filter(Boolean);
+
+  document.getElementById('viewContent').innerHTML = `
+    <div class="view-header" style="background:linear-gradient(135deg,${color},${color}CC)">
+      <button class="close-btn" onclick="closeModal('viewOverlay')" style="position:absolute;top:16px;right:16px">✕</button>
+      <div class="view-avatar" style="background:${color}">
+        ${p.avatarSeed ? `<img src="${avatarURL(p.avatarSeed,p.avatarBg)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.outerHTML='${initials(p.name)}'">` : initials(p.name)}
+      </div>
+      <div class="view-name">${esc(p.name)}</div>
+      <div class="view-role">${esc(p.role||'')}</div>
+      <div class="view-region">📍 ${esc(p.region||'')} ${p.years ? '· '+esc(p.years) : ''}</div>
+    </div>
+    <div class="view-body">
+      ${p.superpower ? `<div class="view-superpower" style="background:${theme.bg};border-color:${theme.border}">
+        <span style="font-size:28px">${esc(p.emoji||'⚡')}</span>
+        <div>
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:${theme.tc};opacity:0.7;margin-bottom:3px">Superpower</div>
+          <div style="font-size:15px;font-weight:600;color:${theme.tc}">${esc(p.superpower)}</div>
+        </div>
+      </div>` : ''}
+      ${skillLabels.length ? `<div class="view-section">
+        <div class="view-section-title">⚡ Skills They Bring</div>
+        <div class="view-tags">${skillLabels.map(s=>`<span class="tag tag-skill">${esc(s)}</span>`).join('')}</div>
+      </div>` : ''}
+      ${learnLabels.length ? `<div class="view-section">
+        <div class="view-section-title">🎓 Wants to Learn</div>
+        <div class="view-tags">${learnLabels.map(s=>`<span class="tag tag-learn">${esc(s)}</span>`).join('')}</div>
+      </div>` : ''}
+      ${p.funfact ? `<div class="view-section">
+        <div class="view-section-title">🎲 Fun Fact</div>
+        <div class="fun-fact">"${esc(p.funfact)}"</div>
+      </div>` : ''}
+    </div>`;
+
+  openModal('viewOverlay');
+}
+
+async function deleteProfile() {
+  if (!_viewingId || !_isAdmin) return;
+  if (!confirm('Remove this profile? This cannot be undone.')) return;
+  const r = await fetch(`/api/profiles/${_viewingId}`, { method: 'DELETE' });
+  if (r.ok) {
+    await loadProfiles();
+    if (_isAdmin) loadStats();
+    closeModal('viewOverlay');
+    showToast('Profile removed.');
+  } else {
+    showToast('⚠️ Could not delete profile');
+  }
+}
+
+// ── MODAL HELPERS ─────────────────────────────────────────────────────────────
+function openModal(id)  { document.getElementById(id).classList.add('open');    document.body.style.overflow='hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+// ── TOAST ─────────────────────────────────────────────────────────────────────
+let _toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+init();
+</script>
+</body>
+</html>

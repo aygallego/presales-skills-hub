@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile · Presales Skills Hub</title>
+<style>
+  :root {
+    --zd-pine:     #03363D;
+    --zd-meadow:   #78A300;
+    --zd-royal:    #1F73B7;
+    --zd-yellow:   #F3B905;
+    --zd-fog:      #F8F9F9;
+    --zd-koala:    #D8DCDE;
+    --zd-charcoal: #2F3941;
+    --zd-white:    #FFFFFF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--zd-fog); color: var(--zd-charcoal); min-height: 100vh; }
+
+  /* NAV */
+  .topnav { background: var(--zd-pine); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .topnav-left { display: flex; align-items: center; gap: 16px; }
+  .topnav-brand { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .topnav-title { font-size: 15px; font-weight: 700; color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; text-decoration: none; font-family: inherit; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9); border: 1px solid rgba(255,255,255,0.2); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--zd-pine) 0%, #05555E 100%); padding: 32px 24px 44px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 0%, rgba(120,163,0,0.18) 0%, transparent 60%), radial-gradient(ellipse at 20% 100%, rgba(31,115,183,0.15) 0%, transparent 50%); }
+  .hero-inner { position: relative; z-index: 1; max-width: 540px; margin: 0 auto; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 4px 14px; font-size: 12px; color: rgba(255,255,255,0.8); margin-bottom: 16px; font-weight: 600; }
+  .hero-title { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 8px; letter-spacing: -0.3px; }
+  .hero-title span { color: var(--zd-yellow); }
+  .hero-desc  { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+  /* FORM */
+  .form-wrap { max-width: 660px; margin: -20px auto 40px; padding: 0 16px; position: relative; z-index: 2; }
+  .form-card { background: #fff; border-radius: 16px; box-shadow: 0 8px 40px rgba(3,54,61,0.14); overflow: hidden; }
+  .form-section { padding: 26px 30px; border-bottom: 1px solid var(--zd-fog); }
+  .form-section:last-of-type { border-bottom: none; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .section-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .section-title { font-size: 15px; font-weight: 700; }
+  .section-subtitle { font-size: 12px; color: #68737D; margin-top: 1px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-row.single { grid-template-columns: 1fr; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-label { font-size: 11px; font-weight: 700; color: #68737D; text-transform: uppercase; letter-spacing: 0.6px; }
+  .required-dot { color: var(--zd-meadow); }
+  .form-input, .form-textarea, .form-select { padding: 10px 12px; border: 1.5px solid var(--zd-koala); border-radius: 8px; font-size: 14px; color: var(--zd-charcoal); background: var(--zd-fog); outline: none; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; font-family: inherit; }
+  .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--zd-royal); background: #fff; box-shadow: 0 0 0 3px rgba(31,115,183,0.12); }
+  .form-textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
+
+  /* avatar */
+  .avatar-picker { display: flex; align-items: flex-start; gap: 20px; }
+  .avatar-preview { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; border: 3px solid var(--zd-koala); background: #E0E0E0; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: border-color 0.2s; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+  .avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar-initials-fallback { font-size: 28px; font-weight: 700; color: #fff; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .avatar-controls { flex: 1; min-width: 0; }
+  .avatar-hint { font-size: 13px; color: #68737D; margin-bottom: 12px; line-height: 1.5; }
+  .btn-shuffle { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 8px; background: var(--zd-fog); border: 1.5px solid var(--zd-koala); color: var(--zd-charcoal); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; margin-bottom: 14px; font-family: inherit; }
+  .btn-shuffle:hover { border-color: var(--zd-royal); background: #EBF5FA; }
+  .color-swatches { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .swatch-label { font-size: 11px; color: #8D9EA7; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .color-swatch { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2.5px solid transparent; transition: all 0.15s; outline: 2px solid transparent; outline-offset: 2px; }
+  .color-swatch:hover { transform: scale(1.15); }
+  .color-swatch.selected { outline-color: var(--zd-charcoal); transform: scale(1.1); }
+
+  /* superpower */
+  .superpower-row { display: flex; gap: 8px; }
+  .emoji-btn { padding: 10px 13px; border: 1.5px solid var(--zd-koala); border-radius: 8px; font-size: 22px; cursor: pointer; background: var(--zd-fog); transition: background 0.15s; flex-shrink: 0; line-height: 1; }
+  .emoji-btn:hover { background: #EBF5FA; border-color: var(--zd-royal); }
+  .emoji-picker { display: none; flex-wrap: wrap; gap: 4px; padding: 10px; background: #fff; border: 1px solid var(--zd-koala); border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); margin-top: 6px; max-width: 260px; }
+  .emoji-picker.open { display: flex; }
+  .emoji-opt { font-size: 22px; cursor: pointer; padding: 4px 6px; border-radius: 6px; transition: background 0.1s; }
+  .emoji-opt:hover { background: var(--zd-fog); }
+
+  /* skill checkboxes */
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 7px; }
+  .skill-check { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border: 1.5px solid var(--zd-koala); border-radius: 8px; cursor: pointer; transition: all 0.15s; background: var(--zd-fog); user-select: none; }
+  .skill-check:hover { border-color: var(--zd-royal); background: #EBF5FA; }
+  .skill-check input { display: none; }
+  .check-box { width: 17px; height: 17px; border-radius: 5px; border: 2px solid var(--zd-koala); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; }
+  .skill-check input:checked ~ .check-box { background: var(--zd-royal); border-color: var(--zd-royal); }
+  .skill-check input:checked ~ .check-box::after { content:'✓'; color:#fff; font-size:10px; font-weight:800; }
+  .skill-check-label { font-size: 13px; line-height: 1.3; }
+  .skill-check.learn:hover { border-color: #B35A00; background: #FEF6E0; }
+  .skill-check.learn input:checked ~ .check-box { background: #B35A00; border-color: #B35A00; }
+  .cat-label { grid-column: 1/-1; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #8D9EA7; padding: 6px 0 2px; border-bottom: 1px solid var(--zd-koala); margin-bottom: 2px; }
+
+  /* submit */
+  .submit-wrap { padding: 24px 30px; background: linear-gradient(to bottom, #fff, var(--zd-fog)); text-align: center; }
+  .btn-submit-main { display: inline-flex; align-items: center; gap: 10px; background: var(--zd-pine); color: #fff; padding: 14px 36px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; transition: all 0.18s; box-shadow: 0 4px 16px rgba(3,54,61,0.25); font-family: inherit; }
+  .btn-submit-main:hover { background: #05555E; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(3,54,61,0.3); }
+  .btn-submit-main:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .submit-spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
+  .btn-submit-main.loading .submit-spinner { display: block; }
+  .btn-submit-main.loading .submit-text { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error-msg { color: #CC3340; font-size: 13px; margin-top: 10px; display: none; }
+  .error-msg.show { display: block; }
+
+  /* success */
+  .success-screen { display: none; text-align: center; padding: 60px 30px; }
+  .success-screen.show { display: block; }
+  .success-icon { font-size: 56px; margin-bottom: 16px; }
+  .success-title { font-size: 24px; font-weight: 800; color: var(--zd-pine); margin-bottom: 8px; }
+  .success-sub { font-size: 15px; color: #68737D; margin-bottom: 28px; line-height: 1.6; }
+  .btn-hub { display: inline-flex; align-items: center; gap: 8px; background: var(--zd-meadow); color: #fff; padding: 13px 28px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 700; transition: all 0.15s; }
+  .btn-hub:hover { background: #66880A; transform: translateY(-1px); }
+
+  .page-footer { text-align: center; padding: 20px; font-size: 12px; color: #8D9EA7; }
+
+  @media (max-width: 560px) {
+    .hero { padding: 24px 16px 36px; }
+    .hero-title { font-size: 22px; }
+    .form-section { padding: 18px 16px; }
+    .submit-wrap { padding: 20px 16px; }
+    .form-row { grid-template-columns: 1fr; }
+    .skill-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-left">
+    <span class="topnav-brand">Zendesk</span>
+    <span class="topnav-title">My Profile</span>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a href="/hub" class="btn btn-ghost">← Back to Hub</a>
+    <a href="/api/auth/logout" class="btn btn-ghost">Sign out</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Presales Skills Hub</div>
+    <h1 class="hero-title">Time to declare your <span>superpower</span></h1>
+    <p class="hero-desc" id="heroDesc">Fill in your profile — it'll take 2 minutes and help the whole team know what you bring.</p>
+  </div>
+</div>
+
+<div class="form-wrap">
+  <div class="form-card" id="formCard">
+
+    <!-- 1. About You -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#EAF5D3">👤</div>
+        <div>
+          <div class="section-title">About You</div>
+          <div class="section-subtitle">The basics — name, role, where you're based</div>
+        </div>
+      </div>
+      <div class="form-row" style="margin-bottom:14px">
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="required-dot">●</span></label>
+          <input class="form-input" id="f-name" placeholder="e.g. Alex Kim">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role / Title</label>
+          <input class="form-input" id="f-role" placeholder="e.g. Senior Solutions Engineer">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Region <span class="required-dot">●</span></label>
+          <select class="form-select" id="f-region">
+            <option value="">Select your region…</option>
+            <option>Americas - North</option><option>Americas - LATAM</option>
+            <option>EMEA - West</option><option>EMEA - Central & East</option>
+            <option>APJ - ANZ</option><option>APJ - Southeast Asia</option>
+            <option>APJ - Japan & Korea</option><option>APJ - India</option>
+            <option>Global / Remote</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Years in Presales</label>
+          <select class="form-select" id="f-years">
+            <option value="">Select…</option>
+            <option>0–1 years (new to the game 🌱)</option>
+            <option>1–3 years (finding my stride ⚡)</option>
+            <option>3–5 years (hitting my stride 🎯)</option>
+            <option>5–10 years (seasoned pro 🔥)</option>
+            <option>10+ years (battle-tested legend 🏆)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Avatar -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#F3EEFF">🎨</div>
+        <div>
+          <div class="section-title">Your Avatar</div>
+          <div class="section-subtitle">No photo needed — pick an illustrated character that feels like you</div>
+        </div>
+      </div>
+      <div class="avatar-picker">
+        <div class="avatar-preview" id="avatarPreview">
+          <div class="avatar-initials-fallback" style="background:#03363D">?</div>
+        </div>
+        <div class="avatar-controls">
+          <p class="avatar-hint">Auto-generated from your name. Hit <strong>Shuffle</strong> until you find one you love!</p>
+          <button type="button" class="btn-shuffle" onclick="shuffleAvatar()">🔀 Shuffle</button>
+          <div class="color-swatches">
+            <span class="swatch-label">BG:</span>
+            <div class="color-swatch selected" style="background:#03363D" onclick="pickColor('03363d',this)"></div>
+            <div class="color-swatch" style="background:#1F73B7" onclick="pickColor('1f73b7',this)"></div>
+            <div class="color-swatch" style="background:#78A300" onclick="pickColor('78a300',this)"></div>
+            <div class="color-swatch" style="background:#8B5CF6" onclick="pickColor('8b5cf6',this)"></div>
+            <div class="color-swatch" style="background:#E85D04" onclick="pickColor('e85d04',this)"></div>
+            <div class="color-swatch" style="background:#CC3340" onclick="pickColor('cc3340',this)"></div>
+          </div>
+        </div>
+      </div>
+      <input type="hidden" id="f-avatarSeed" value="">
+      <input type="hidden" id="f-avatarBg"   value="03363d">
+    </div>
+
+    <!-- 3. Superpower -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#EBF5FA">⚡</div>
+        <div>
+          <div class="section-title">Your Superpower</div>
+          <div class="section-subtitle">What's the one thing you do better than anyone? Be bold.</div>
+        </div>
+      </div>
+      <div class="superpower-row">
+        <button type="button" class="emoji-btn" id="emojiBtn" onclick="toggleEmoji()">⚡</button>
+        <div style="flex:1">
+          <input class="form-input" id="f-superpower" placeholder="e.g. Turn sceptical CTOs into champions in one demo" style="width:100%">
+          <div class="emoji-picker" id="emojiPicker">
+            <span class="emoji-opt" onclick="pickEmoji('⚡')">⚡</span><span class="emoji-opt" onclick="pickEmoji('🔥')">🔥</span>
+            <span class="emoji-opt" onclick="pickEmoji('🎯')">🎯</span><span class="emoji-opt" onclick="pickEmoji('🧠')">🧠</span>
+            <span class="emoji-opt" onclick="pickEmoji('💡')">💡</span><span class="emoji-opt" onclick="pickEmoji('🚀')">🚀</span>
+            <span class="emoji-opt" onclick="pickEmoji('🛡️')">🛡️</span><span class="emoji-opt" onclick="pickEmoji('🌊')">🌊</span>
+            <span class="emoji-opt" onclick="pickEmoji('🎭')">🎭</span><span class="emoji-opt" onclick="pickEmoji('🔮')">🔮</span>
+            <span class="emoji-opt" onclick="pickEmoji('🦊')">🦊</span><span class="emoji-opt" onclick="pickEmoji('🦁')">🦁</span>
+            <span class="emoji-opt" onclick="pickEmoji('🏆')">🏆</span><span class="emoji-opt" onclick="pickEmoji('💎')">💎</span>
+            <span class="emoji-opt" onclick="pickEmoji('🎸')">🎸</span><span class="emoji-opt" onclick="pickEmoji('🧩')">🧩</span>
+            <span class="emoji-opt" onclick="pickEmoji('🌍')">🌍</span><span class="emoji-opt" onclick="pickEmoji('🤝')">🤝</span>
+            <span class="emoji-opt" onclick="pickEmoji('💬')">💬</span><span class="emoji-opt" onclick="pickEmoji('🎪')">🎪</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Skills I bring -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#EBF5FA">💪</div>
+        <div>
+          <div class="section-title">Skills I Bring</div>
+          <div class="section-subtitle">Check everything you're genuinely confident doing</div>
+        </div>
+      </div>
+      <div class="skill-grid" id="skillBringGrid"></div>
+    </div>
+
+    <!-- 5. Skills to learn -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#FEF6E0">🎓</div>
+        <div>
+          <div class="section-title">What I Want to Learn</div>
+          <div class="section-subtitle">Helps us match you with mentors on the team</div>
+        </div>
+      </div>
+      <div class="skill-grid" id="skillLearnGrid"></div>
+    </div>
+
+    <!-- 6. Fun fact -->
+    <div class="form-section">
+      <div class="section-header">
+        <div class="section-icon" style="background:#FEF6E0">🎲</div>
+        <div>
+          <div class="section-title">Fun Fact <span style="font-weight:400;color:#8D9EA7;font-size:12px">(optional)</span></div>
+          <div class="section-subtitle">The weirder the better</div>
+        </div>
+      </div>
+      <textarea class="form-textarea" id="f-funfact" placeholder="e.g. I once gave a demo while sitting in a kayak. The deal closed."></textarea>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-wrap">
+      <button class="btn-submit-main" id="submitBtn" onclick="submitProfile()">
+        <div class="submit-spinner"></div>
+        <span class="submit-text">✓ Save My Profile</span>
+      </button>
+      <div class="error-msg" id="errorMsg"></div>
+      <p style="margin-top:12px;font-size:12px;color:#8D9EA7">You can update your profile any time by visiting this page again.</p>
+    </div>
+
+    <!-- SUCCESS (shown after submit) -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">You're on the wall!</div>
+      <div class="success-sub">Your profile has been saved. Your teammates can now see your skills, superpower, and what you want to learn.</div>
+      <a href="/hub" class="btn-hub">View the Team Wall →</a>
+    </div>
+
+  </div>
+</div>
+
+<div class="page-footer">Zendesk Presales · Skills Hub</div>
+
+<script>
+const SKILLS = [
+  { id:'discovery',    label:'Discovery & Qualification',  cat:'core' },
+  { id:'demo',         label:'Demo Delivery',               cat:'core' },
+  { id:'storytelling', label:'Storytelling & Presentation', cat:'core' },
+  { id:'technical',    label:'Technical Architecture',      cat:'core' },
+  { id:'poc',          label:'POC / Trial Management',      cat:'core' },
+  { id:'rfp',          label:'RFP & Proposal Writing',      cat:'core' },
+  { id:'commercial',   label:'Commercial Deal Support',     cat:'core' },
+  { id:'competitive',  label:'Competitive Intelligence',    cat:'core' },
+  { id:'api',          label:'API & Integration Depth',     cat:'tech' },
+  { id:'ai',           label:'AI / ML Solutions',           cat:'tech' },
+  { id:'data',         label:'Data & Analytics',            cat:'tech' },
+  { id:'security',     label:'Security & Compliance',       cat:'tech' },
+  { id:'cx',           label:'CX Strategy',                 cat:'domain' },
+  { id:'finance',      label:'Financial Services',          cat:'domain' },
+  { id:'healthcare',   label:'Healthcare / Life Sciences',  cat:'domain' },
+  { id:'retail',       label:'Retail & E-commerce',         cat:'domain' },
+  { id:'enterprise',   label:'Enterprise Sales Cycles',     cat:'domain' },
+  { id:'smb',          label:'SMB & Mid-Market',            cat:'domain' },
+  { id:'coaching',     label:'Team Coaching & Mentoring',   cat:'leadership' },
+  { id:'enablement',   label:'Sales Enablement',            cat:'leadership' },
+  { id:'forecasting',  label:'Pipeline & Forecasting',      cat:'leadership' },
+  { id:'hiring',       label:'Hiring & Interviews',         cat:'leadership' },
+];
+const CAT_LABELS = { core:'Core Presales', tech:'Technical', domain:'Industry / Domain', leadership:'Leadership' };
+const DICEBEAR = 'https://api.dicebear.com/9.x/adventurer/svg';
+let _avatarBg = '03363d', _lastAutoSeed = '', _nameDebounce;
+
+function initials(n){ return (n||'').trim().split(/\s+/).map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?'; }
+function esc(s){ const d=document.createElement('div');d.textContent=String(s||'');return d.innerHTML; }
+function avatarURL(seed,bg){ return `${DICEBEAR}?seed=${encodeURIComponent(seed)}&backgroundColor=${bg||'03363d'}&backgroundType=solid&radius=50`; }
+
+// Build skill grids
+['skillBringGrid','skillLearnGrid'].forEach((gridId, gi) => {
+  const el = document.getElementById(gridId);
+  const cls = gi === 0 ? '' : 'learn';
+  const cats = [...new Set(SKILLS.map(s=>s.cat))];
+  cats.forEach(cat => {
+    el.innerHTML += `<div class="cat-label">${CAT_LABELS[cat]}</div>`;
+    SKILLS.filter(s=>s.cat===cat).forEach(s => {
+      el.innerHTML += `<label class="skill-check ${cls}"><input type="checkbox" value="${s.id}"><span class="check-box"></span><span class="skill-check-label">${s.label}</span></label>`;
+    });
+  });
+});
+
+// Avatar
+function setAvatarPreview(seed, bg) {
+  const wrap = document.getElementById('avatarPreview');
+  document.getElementById('f-avatarSeed').value = seed;
+  const fb = `<div class="avatar-initials-fallback" style="background:#${bg||'03363d'}">${esc(initials(seed))}</div>`;
+  wrap.innerHTML = `<img src="${avatarURL(seed, bg)}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.outerHTML='${fb.replace(/'/g,"&#39;")}'" alt="avatar">`;
+  wrap.style.borderColor = '#' + (bg || '03363d');
+}
+function shuffleAvatar() {
+  const base = document.getElementById('f-name').value.trim() || 'presales';
+  const seed = base + '-' + Math.random().toString(36).slice(2,8);
+  setAvatarPreview(seed, _avatarBg);
+}
+function pickColor(hex, el) {
+  _avatarBg = hex;
+  document.getElementById('f-avatarBg').value = hex;
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  const seed = document.getElementById('f-avatarSeed').value || document.getElementById('f-name').value.trim();
+  if (seed) setAvatarPreview(seed, hex);
+}
+document.getElementById('f-name').addEventListener('input', function() {
+  clearTimeout(_nameDebounce);
+  _nameDebounce = setTimeout(() => {
+    const name = this.value.trim();
+    const seed = document.getElementById('f-avatarSeed').value;
+    if (name && (!seed || seed === _lastAutoSeed)) {
+      _lastAutoSeed = name;
+      setAvatarPreview(name, _avatarBg);
+    }
+  }, 500);
+});
+
+// Emoji picker
+function toggleEmoji() { document.getElementById('emojiPicker').classList.toggle('open'); }
+function pickEmoji(e)   { document.getElementById('emojiBtn').textContent = e; document.getElementById('emojiPicker').classList.remove('open'); }
+
+// Pre-fill if profile exists
+async function loadExistingProfile() {
+  try {
+    const p = await fetch('/api/profiles/mine').then(r => r.ok ? r.json() : null);
+    if (!p) return;
+    document.getElementById('heroDesc').textContent = 'Update your profile below — changes are saved immediately.';
+    document.getElementById('f-name').value      = p.name      || '';
+    document.getElementById('f-role').value      = p.role      || '';
+    document.getElementById('f-years').value     = p.years     || '';
+    document.getElementById('f-superpower').value= p.superpower|| '';
+    document.getElementById('f-funfact').value   = p.funfact   || '';
+    if (p.emoji) document.getElementById('emojiBtn').textContent = p.emoji;
+
+    // region
+    const regionEl = document.getElementById('f-region');
+    if (p.region) {
+      for (let opt of regionEl.options) { if (opt.value === p.region) { opt.selected = true; break; } }
+    }
+    // avatar
+    if (p.avatarSeed) {
+      _avatarBg = p.avatarBg || '03363d';
+      _lastAutoSeed = p.avatarSeed;
+      setAvatarPreview(p.avatarSeed, _avatarBg);
+      document.querySelectorAll('.color-swatch').forEach(s => {
+        s.classList.toggle('selected', s.getAttribute('onclick')?.includes(_avatarBg));
+      });
+    }
+    // skills
+    if (p.skills?.length) {
+      document.querySelectorAll('#skillBringGrid input').forEach(cb => {
+        cb.checked = p.skills.includes(cb.value);
+      });
+    }
+    if (p.learn?.length) {
+      document.querySelectorAll('#skillLearnGrid input').forEach(cb => {
+        cb.checked = p.learn.includes(cb.value);
+      });
+    }
+  } catch {}
+}
+
+// Auth check + pre-fill
+async function init() {
+  const me = await fetch('/api/auth/me').then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!me) { window.location = '/'; return; }
+  await loadExistingProfile();
+}
+
+// Submit
+async function submitProfile() {
+  const name   = document.getElementById('f-name').value.trim();
+  const region = document.getElementById('f-region').value;
+  const errorEl = document.getElementById('errorMsg');
+  const btn    = document.getElementById('submitBtn');
+
+  errorEl.classList.remove('show');
+
+  if (!name)   { errorEl.textContent = 'Please enter your name.';   errorEl.classList.add('show'); document.getElementById('f-name').focus();   return; }
+  if (!region) { errorEl.textContent = 'Please select your region.'; errorEl.classList.add('show'); document.getElementById('f-region').focus(); return; }
+
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  const payload = {
+    name,
+    role:       document.getElementById('f-role').value.trim(),
+    region,
+    years:      document.getElementById('f-years').value,
+    superpower: document.getElementById('f-superpower').value.trim(),
+    emoji:      document.getElementById('emojiBtn').textContent.trim(),
+    funfact:    document.getElementById('f-funfact').value.trim(),
+    avatarSeed: document.getElementById('f-avatarSeed').value || name,
+    avatarBg:   document.getElementById('f-avatarBg').value  || '03363d',
+    skills:     [...document.querySelectorAll('#skillBringGrid input:checked')].map(c=>c.value),
+    learn:      [...document.querySelectorAll('#skillLearnGrid input:checked')].map(c=>c.value),
+  };
+
+  try {
+    const r = await fetch('/api/profiles', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (r.status === 401) { window.location = '/'; return; }
+    if (!r.ok) throw new Error((await r.json()).error || 'Save failed');
+
+    // Show success
+    document.querySelectorAll('.form-section, .submit-wrap').forEach(el => el.style.display = 'none');
+    document.getElementById('successScreen').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch (err) {
+    errorEl.textContent = err.message;
+    errorEl.classList.add('show');
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+init();
+</script>
+</body>
+</html>

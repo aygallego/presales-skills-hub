@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In · Presales Skills Hub</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #03363D;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    position: relative; overflow: hidden;
+  }
+  body::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(120,163,0,0.2) 0%, transparent 55%),
+                radial-gradient(ellipse at 10% 80%, rgba(31,115,183,0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .card {
+    background: #fff; border-radius: 20px;
+    width: 100%; max-width: 440px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+    overflow: hidden; position: relative; z-index: 1;
+  }
+
+  .card-top {
+    background: linear-gradient(135deg, #03363D 0%, #05555E 100%);
+    padding: 36px 36px 32px;
+    text-align: center;
+  }
+  .brand-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 14px;
+  }
+  .hero-icon { font-size: 52px; margin-bottom: 14px; line-height: 1; }
+  .card-title { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 6px; letter-spacing: -0.3px; }
+  .card-sub   { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+  .card-body { padding: 32px 36px; }
+
+  /* States */
+  .state { display: none; }
+  .state.active { display: block; }
+
+  /* Form state */
+  .form-label {
+    display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.6px; color: #68737D; margin-bottom: 6px;
+  }
+  .email-input {
+    width: 100%; padding: 12px 14px; border: 1.5px solid #D8DCDE;
+    border-radius: 10px; font-size: 15px; color: #2F3941;
+    background: #F8F9F9; outline: none; transition: all 0.15s;
+    font-family: inherit;
+  }
+  .email-input:focus { border-color: #1F73B7; background: #fff; box-shadow: 0 0 0 3px rgba(31,115,183,0.12); }
+  .email-input.error { border-color: #CC3340; background: #FFF5F5; }
+
+  .btn-send {
+    width: 100%; margin-top: 14px; padding: 13px;
+    background: #03363D; color: #fff; border: none;
+    border-radius: 10px; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-send:hover { background: #05555E; transform: translateY(-1px); }
+  .btn-send:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .spinner {
+    width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff; border-radius: 50%;
+    animation: spin 0.7s linear infinite; display: none;
+  }
+  .btn-send.loading .spinner { display: block; }
+  .btn-send.loading .btn-text { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .error-msg {
+    color: #CC3340; font-size: 13px; margin-top: 8px;
+    display: none; padding: 8px 12px; background: #FDECEA;
+    border-radius: 6px; border: 1px solid #F5C2C0;
+  }
+  .error-msg.show { display: block; }
+
+  /* Sent state */
+  .sent-icon { font-size: 48px; text-align: center; margin-bottom: 16px; }
+  .sent-title { font-size: 20px; font-weight: 700; color: #2F3941; text-align: center; margin-bottom: 8px; }
+  .sent-email { font-size: 15px; color: #1F73B7; font-weight: 600; text-align: center; margin-bottom: 12px; }
+  .sent-body  { font-size: 14px; color: #68737D; text-align: center; line-height: 1.6; margin-bottom: 20px; }
+  .btn-back   {
+    width: 100%; padding: 11px; background: #F8F9F9;
+    border: 1.5px solid #D8DCDE; border-radius: 10px;
+    font-size: 14px; font-weight: 600; color: #2F3941;
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
+  }
+  .btn-back:hover { background: #E8ECF0; }
+
+  /* Invalid link error state */
+  .invalid-title { font-size: 20px; font-weight: 700; color: #CC3340; text-align: center; margin-bottom: 8px; }
+  .invalid-body  { font-size: 14px; color: #68737D; text-align: center; line-height: 1.6; margin-bottom: 20px; }
+
+  .divider { border: none; border-top: 1px solid #F0F2F4; margin: 20px 0; }
+
+  .help-text { font-size: 12px; color: #8D9EA7; text-align: center; line-height: 1.5; }
+  .help-text a { color: #1F73B7; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-top">
+    <div class="brand-label">Zendesk</div>
+    <div class="hero-icon">🦸</div>
+    <div class="card-title">Presales Skills Hub</div>
+    <div class="card-sub">Know your team · Grow together</div>
+  </div>
+
+  <div class="card-body">
+
+    <!-- STATE: form -->
+    <div class="state active" id="stateForm">
+      <label class="form-label" for="emailInput">Your work email</label>
+      <input class="email-input" id="emailInput" type="email"
+        placeholder="you@zendesk.com" autocomplete="email" autofocus>
+      <div class="error-msg" id="errorMsg"></div>
+      <button class="btn-send" id="sendBtn" onclick="sendLink()">
+        <div class="spinner"></div>
+        <span class="btn-text">Send me a magic link ✉️</span>
+      </button>
+      <hr class="divider">
+      <p class="help-text">
+        No password needed — we'll email you a one-click sign-in link.<br>
+        It expires in 15 minutes.
+      </p>
+    </div>
+
+    <!-- STATE: sent -->
+    <div class="state" id="stateSent">
+      <div class="sent-icon">📬</div>
+      <div class="sent-title">Check your inbox!</div>
+      <div class="sent-email" id="sentEmail"></div>
+      <div class="sent-body">
+        We sent a magic link to that address. Click it to sign in
+        — you'll land straight on the Skills Hub.
+        <br><br>
+        <strong>Didn't get it?</strong> Check your spam folder, or try again.
+      </div>
+      <button class="btn-back" onclick="goBack()">← Try a different email</button>
+    </div>
+
+    <!-- STATE: invalid link -->
+    <div class="state" id="stateInvalid">
+      <div class="sent-icon">⚠️</div>
+      <div class="invalid-title">Link expired or invalid</div>
+      <div class="invalid-body">
+        Magic links expire after 15 minutes and can only be used once.
+        Request a new one below.
+      </div>
+      <button class="btn-back" onclick="goBack()">← Request a new link</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showState(id) {
+  document.querySelectorAll('.state').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Check URL for error param
+if (new URLSearchParams(location.search).get('error') === 'invalid-link') {
+  showState('stateInvalid');
+}
+
+async function sendLink() {
+  const emailEl = document.getElementById('emailInput');
+  const errorEl = document.getElementById('errorMsg');
+  const btn     = document.getElementById('sendBtn');
+  const email   = emailEl.value.trim();
+
+  errorEl.classList.remove('show');
+  emailEl.classList.remove('error');
+
+  if (!email || !email.includes('@')) {
+    emailEl.classList.add('error');
+    errorEl.textContent = 'Please enter a valid email address.';
+    errorEl.classList.add('show');
+    emailEl.focus();
+    return;
+  }
+
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  try {
+    const r = await fetch('/api/auth/magic-link', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    const data = await r.json();
+
+    if (r.ok) {
+      document.getElementById('sentEmail').textContent = email;
+      showState('stateSent');
+    } else {
+      throw new Error(data.error || 'Unknown error');
+    }
+  } catch (err) {
+    errorEl.textContent = err.message.includes('RESEND')
+      ? 'Email service not configured — contact your admin.'
+      : 'Something went wrong. Please try again.';
+    errorEl.classList.add('show');
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+function goBack() {
+  document.getElementById('emailInput').value = '';
+  history.replaceState({}, '', '/');
+  showState('stateForm');
+}
+
+document.getElementById('emailInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendLink();
+});
+</script>
+</body>
+</html>

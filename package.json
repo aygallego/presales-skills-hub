@@ -1,0 +1,16 @@
+{
+  "name": "presales-skills-hub",
+  "version": "1.0.0",
+  "description": "Zendesk Presales Skills Hub — hosted web app",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.18.2",
+    "resend": "^3.2.0",
+    "uuid": "^9.0.0"
+  }
+}
